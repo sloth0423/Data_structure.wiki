@@ -18,11 +18,8 @@
 2. max(a,b)
 
      if (a > b) 
-
          then return TRUE
-
      else
-
          return FALSE
 
 ​
