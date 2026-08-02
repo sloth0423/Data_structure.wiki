@@ -20,8 +20,7 @@
     if (a > b) 
 
          then return TRUE
-
-     else
+    else
 
          return FALSE
 ​
