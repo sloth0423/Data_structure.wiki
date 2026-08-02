@@ -17,11 +17,11 @@
 
 2. max(a,b):
      
-    `if (a > b) 
+    if (a > b) 
 
          then return TRUE
 
-    else return FALSE`
+    else (return FALSE)
 ​
 
 3. sum(a,b)
