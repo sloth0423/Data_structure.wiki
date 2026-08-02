@@ -92,7 +92,7 @@ evisrucer
 13. 정답은 여러가지가 나올 수 있을 것 같습니다.
 
 예시:
-
+```
 int sum(int n){
 
   if (n < 1) return 0;
@@ -100,7 +100,7 @@ int sum(int n){
   else return n + sum(n-1);
 
 }
-
+```
 14. 예시:
 
 float sum(int n){
