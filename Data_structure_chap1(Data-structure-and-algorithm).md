@@ -17,7 +17,8 @@
 
 2. max(a,b)
 `
-     if (a > b) 
+     
+if (a > b) 
 
          then return TRUE
 
