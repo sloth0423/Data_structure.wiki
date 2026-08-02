@@ -20,7 +20,7 @@
 4.
 
 코드 예시:
-
+```
 #include <stdio.h>
 
 int two[10];
@@ -48,13 +48,13 @@ int main(){
   return 0;
 
 }
-
+```
 pow()를 사용하여 더 간단하게 만드셔도 됩니다.
 
 5.
 
 코드예시:
-
+```
 struct person{
 
   char name[10];
@@ -64,11 +64,11 @@ struct person{
   float salary;
 
 };
-
+```
 6.
 
 코드예시:
-
+```
 #include <stdio.h>
 
 ​
@@ -92,11 +92,11 @@ int main{
   return 0;
 
 }
-
+```
 7.
 
 코드예시:
-
+```
 #include <stdio.h>
 
 ​
@@ -132,11 +132,11 @@ int main{
   return 0;
 
 }
-
+```
 8.
 
 예시코드:
-
+```
 #include <stdio.h>
 
 ​
@@ -192,7 +192,7 @@ int main(){
   return 0;
 
 }
-
+```
 9.
 
 한번 정수가 삽입될 때마다 items - loc개의 정수가 뒤로 밀려야 하므로 데이터의 개수에 비례한 O(n)의 시간복잡도를 가지게 됩니다.
@@ -200,7 +200,7 @@ int main(){
 10.
 
 예시코드:
-
+```
 #include <stdio.h>
 
 ​
@@ -252,7 +252,7 @@ int main(){
   return 0;
 
 }
-
+```
 delete는 이미 예약어로 지정되어 있는 것 같아 함수 이름을 delete1으로 바꾸었습니다.
 
 11.
@@ -262,7 +262,7 @@ delete는 이미 예약어로 지정되어 있는 것 같아 함수 이름을 de
 12.
 
 예시코드:
-
+```
 #include <stdio.h>
 
 #include <stdlib.h>
@@ -302,3 +302,4 @@ int main(){
   return 0;
 
 }
+```
