@@ -28,9 +28,10 @@
 답:(1)   
 8.   
 이미지 참조   
-<img width="600" height="450" alt="20260807_193331" src="https://github.com/user-attachments/assets/8f7fc4f5-2d5b-4fd6-81df-b61d8f15da5e" />
+<img width="600" height="450" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
 9.   
 이미지 참조   
-<img width="600" height="450" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
+<img width="600" height="450" alt="20260807_193331" src="https://github.com/user-attachments/assets/8f7fc4f5-2d5b-4fd6-81df-b61d8f15da5e" />
+
 10.
 
