@@ -28,4 +28,4 @@
 답:(1)   
 8.   
 이미지 참조   
-![alt]("C:\Users\audrh\Downloads\20260807_191933.jpg")
+<img width="3000" height="4000" alt="20260807_191933" src="https://github.com/user-attachments/assets/592e835f-a6bb-4375-baa4-ae8a24a3ac9a" />
