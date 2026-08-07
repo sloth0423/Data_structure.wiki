@@ -57,15 +57,6 @@ void init_stack(StackType* s) {
 		exit(1);
 	}
 }
-//void init_stack(StackType* s) {
-//	s->top = -1;
-//	s->capacity = 1;
-//	s->data = (element*)malloc(s->capacity * sizeof(element));
-//	if (s->data == NULL) {
-//		fprintf(stderr, "error!\n");
-//		exit(1);
-//	}
-//}
 void delete1(StackType* s) {
 	free(s->data);
 }
