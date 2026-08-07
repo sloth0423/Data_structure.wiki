@@ -32,6 +32,99 @@
 9.   
 이미지 참조   
 <img width="600" height="450" alt="20260807_193331" src="https://github.com/user-attachments/assets/11ee7a14-cebf-4f94-a35d-6e19509f24cd" />
+10.   
+{
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAX_STACK_SIZE 100
+#define MAZE_SIZE 10
 
-10.
+typedef int element;
+typedef struct StackTypeTag {
+	element* data;
+	int capacity;
+	int top;
+}StackType;
+
+void init_stack(StackType* s) {
+	s->top = -1;
+	printf("정수 배열의 크기: ");
+	scanf_s("%d", &(s->capacity));
+	s->data = (element*)malloc(s->capacity * sizeof(element));
+	if (s->data == NULL) {
+		fprintf(stderr, "error!\n");
+		exit(1);
+	}
+}
+//void init_stack(StackType* s) {
+//	s->top = -1;
+//	s->capacity = 1;
+//	s->data = (element*)malloc(s->capacity * sizeof(element));
+//	if (s->data == NULL) {
+//		fprintf(stderr, "error!\n");
+//		exit(1);
+//	}
+//}
+void delete1(StackType* s) {
+	free(s->data);
+}
+int is_empty(StackType* s) {
+	return (s->top == -1);
+}
+int is_full(StackType* s) {
+	return (s->top == (s->capacity) - 1);
+}
+void push(StackType* s, element item) {
+	if (is_full(s)) {
+		s->capacity *= 2;
+		element* temp = (element*)realloc(s->data, s->capacity * sizeof(element));
+		if (temp == NULL) {
+			fprintf(stderr, "error!");
+			delete1(s);
+			exit(1);
+		}
+		s->data = temp;
+	}
+	s->data[++(s->top)] = item;
+}
+element pop(StackType* s) {
+	if (is_empty(s)) {
+		fprintf(stderr, "error!");
+		delete1(s);
+		exit(1);
+	}
+	return s->data[(s->top)--];
+}
+element peek(StackType* s) {
+	if (is_empty(s)) {
+		fprintf(stderr, "error!");
+		delete1(s);
+		exit(1);
+	}
+	return s->data[s->top];
+}
+void scan_push(StackType *s) {
+	int n;
+	printf("정수를 입력하시오: ");
+	while(!is_full(s)){
+		scanf_s("%d", &n);
+		push(s, n);
+	}
+}
+void print_stack(StackType* s) {
+	printf("반전된 정수 배열: ");
+	while (!is_empty(s)) {
+		printf("%d ", pop(s));
+	}
+}
+int main() {
+	StackType s;
+	init_stack(&s);
+	scan_push(&s);
+	print_stack(&s);
+	delete1(&s);
+	return 0;
+}
+}
 
