@@ -33,6 +33,7 @@
 이미지 참조   
 <img width="600" height="450" alt="20260807_193331" src="https://github.com/user-attachments/assets/11ee7a14-cebf-4f94-a35d-6e19509f24cd" />   
 10.   
+책에서 계속 사용하던 코드를 사용하여 만들어 보았습니다.   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
