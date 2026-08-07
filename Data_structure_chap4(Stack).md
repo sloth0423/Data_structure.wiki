@@ -31,7 +31,7 @@
 <img width="600" height="450" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
 9.   
 이미지 참조   
-<img width="4000" height="3000" alt="20260807_193331" src="https://github.com/user-attachments/assets/11ee7a14-cebf-4f94-a35d-6e19509f24cd" />
+<img width="600" height="450" alt="20260807_193331" src="https://github.com/user-attachments/assets/11ee7a14-cebf-4f94-a35d-6e19509f24cd" />
 
 10.
 
