@@ -17,7 +17,9 @@
 1번에서 상술한 바와 같이 top의 값은 스택에 쌓여있는 요소들 중 마지막 요소의 인덱스를 뜻하기 때문에 스택에 저장된 요소들은 총 4개가 됩니다.   
 답: 4개   
 5.   
-먼저 배열로 구현된 스택에서 공백 상태는 top == 0이 아닙니다. top == 0은 요소가 하나 들어있다는 뜻이기 때문에 공백상태는 top == -1로 표현하게 됩니다.   
+먼저 배열로 구현된 스택에서 공백 상태는 top == 0이 아닙니다. top == 0
+<img width="4000" height="3000" alt="20260807_191933" src="https://github.com/user-attachments/assets/177bba0b-a8c5-4e8f-b0c3-937909b1ebc2" />
+은 요소가 하나 들어있다는 뜻이기 때문에 공백상태는 top == -1로 표현하게 됩니다.   
 다음으로 포화상태에 해당되는 조건은 top == (MAX_STACK_SIZE)인데 이유는 1번에서 상술한 바와 같습니다. (인덱스가 0부터 시작하기 때문입니다.)   
 답: 1번(공백상태), 3번(포화상태)   
 6.   
@@ -28,5 +30,9 @@
 답:(1)   
 8.   
 이미지 참조   
-<img width="600" height="450" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
+<img width="600" height="450" alt="20260807_193331" src="https://github.com/user-attachments/assets/8f7fc4f5-2d5b-4fd6-81df-b61d8f15da5e" />
 9.   
+이미지 참조   
+<img width="600" height="450" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
+10.
+
