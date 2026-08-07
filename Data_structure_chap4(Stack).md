@@ -28,4 +28,4 @@
 답:(1)   
 8.   
 이미지 참조   
-<img width="800" height="600" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
+<img width="600" height="450" alt="20260807_191933" src="https://github.com/user-attachments/assets/1c517904-01e9-4d78-8c14-f0e1e6fb42cb" />
