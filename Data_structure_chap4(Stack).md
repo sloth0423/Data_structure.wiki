@@ -400,3 +400,24 @@ int main() {
 }
 ```
 14.   
+일반적인 코드   
+```c
+int get_size(StackType* s) {
+	int count = 0;
+	while (!is_empty(s)) {
+		pop(s);
+		count++;
+	}
+	return count;
+}
+```
+top변수를 만들어 놨을 때의 코드   
+```c
+int size(StackType *s){
+    return s->top + 1;
+}
+```   
+15.   
+```c
+
+```
