@@ -272,15 +272,12 @@ void run_length_comp(const char* prev) {
 	init_stack(&s);
 	size_t len = strlen(prev);
 	int num = 0;
-	char c = prev[0];
-	if ('A' <= c && c <= 'Z') c += 32;
-	push(&s, c);
 	printf("압축된 문자열: ");
-	for (int i = 1; i <= len; i++) {
+	for (int i = 0; i <= len; i++) {
 		char ch = prev[i];
 		char ch2 = '\0';
 		if ('A' <= ch && ch <= 'Z') ch += 32;
-		if (ch == peek(&s)) {
+		if (is_empty(&s)||ch == peek(&s)) {
 			push(&s, ch);
 		}
 		else {
@@ -304,7 +301,8 @@ int main() {
 	run_length_comp(str);
 	free(str);
 	return 0;
-}   
+}
+ 
 
 ```
 
