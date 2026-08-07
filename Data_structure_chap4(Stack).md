@@ -118,5 +118,92 @@ int main() {
 	delete1(&s);
 	return 0;
 }
+```   
+11.   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAX_STACK_SIZE 100
+#define MAZE_SIZE 10
+
+typedef int element;
+typedef struct StackTypeTag {
+	element* data;
+	int capacity;
+	int top;
+}StackType;
+
+void init_stack(StackType* s) {
+	s->top = -1;
+	s->capacity = 1;
+	s->data = (element*)malloc(s->capacity * sizeof(element));
+	if (s->data == NULL) {
+		fprintf(stderr, "error!\n");
+		exit(1);
+	}
+}
+void delete1(StackType* s) {
+	free(s->data);
+}
+int is_empty(StackType* s) {
+	return (s->top == -1);
+}
+int is_full(StackType* s) {
+	return (s->top == (s->capacity) - 1);
+}
+void push(StackType* s, element item) {
+	if (is_full(s)) {
+		s->capacity *= 2;
+		element* temp = (element*)realloc(s->data, s->capacity * sizeof(element));
+		if (temp == NULL) {
+			fprintf(stderr, "error!");
+			delete1(s);
+			exit(1);
+		}
+		s->data = temp;
+	}
+	s->data[++(s->top)] = item;
+}
+element pop(StackType* s) {
+	if (is_empty(s)) {
+		fprintf(stderr, "error!");
+		delete1(s);
+		exit(1);
+	}
+	return s->data[(s->top)--];
+}
+element peek(StackType* s) {
+	if (is_empty(s)) {
+		fprintf(stderr, "error!");
+		delete1(s);
+		exit(1);
+	}
+	return s->data[s->top];
+}
+void check_matching(const char* exp) {
+	StackType s;
+	init_stack(&s);
+	int num = 1;
+	size_t len = strlen(exp);
+	for (int i = 0; i < len; i++) {
+		switch (exp[i]) {
+		case '(': 
+			printf("%d ", num);
+			push(&s, num++);
+			break;
+		case ')':
+			printf("%d ", pop(&s));
+			break;
+		}
+	}
+	delete1(&s);
+}
+
+int main() {
+	const char* str = "((())(()))";
+	check_matching(str);
+	return 0;
+}
 ```
 
