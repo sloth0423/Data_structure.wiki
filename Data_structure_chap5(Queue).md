@@ -28,6 +28,7 @@
 6.   
 이미지 참조   
 <img width="450" height="600" alt="20260811_205541" src="https://github.com/user-attachments/assets/eb2c287c-b346-4d0e-9d9a-29c34757a9c3" />   
+
 7.   
 큐의 enqueue연산과 dequeue연산은 큐에 데이터가 몇 개 들어있는지와 상관없이 항상 똑같은 시간이 걸립니다. 따라서 O(1)의 시간복잡도를 가지게 됩니다.   
 답:(1)   
