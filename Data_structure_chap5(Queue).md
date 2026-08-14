@@ -119,7 +119,7 @@ int main() {
 }
 ``` 
 9.   
-예시코드:   
+예시 코드:   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
