@@ -347,7 +347,7 @@ int is_full(DequeType* q) {
 }
 void add_front(DequeType* q, element item) {
 	if (is_full(q)) {
-		error("큐가 포화상태입니다.");
+		error("덱이 포화상태입니다.");
 		return;
 	}
 	q->data[q->front] = item;
@@ -356,7 +356,7 @@ void add_front(DequeType* q, element item) {
 }
 void add_rear(DequeType* q, element item) {
 	if (is_full(q)) {
-		error("큐가 포화상태입니다.");
+		error("덱이 포화상태입니다.");
 		return;
 	}
 	q->rear = (q->rear + 1) % MAX_DEQUE_SIZE;
@@ -364,7 +364,7 @@ void add_rear(DequeType* q, element item) {
 }
 element delete_front(DequeType* q) {
 	if (is_empty(q)) {
-		error("큐가 공백상태입니다.");
+		error("덱이 공백상태입니다.");
 		return -1;
 	}
 	q->front = (q->front + 1) % MAX_DEQUE_SIZE;
@@ -373,7 +373,7 @@ element delete_front(DequeType* q) {
 }
 element delete_rear(DequeType* q) {
 	if (is_empty(q)) {
-		error("큐가 공백상태입니다.");
+		error("덱이 공백상태입니다.");
 		return -1;
 	}
 	element item = q->data[q->rear];
@@ -383,7 +383,7 @@ element delete_rear(DequeType* q) {
 }
 element get_front(DequeType* q) {
 	if (is_empty(q)) {
-		error("큐가 공백상태입니다.");
+		error("덱이 공백상태입니다.");
 		return -1;
 	}
 	element item = q->data[(q->front + 1) % MAX_DEQUE_SIZE];
@@ -391,7 +391,7 @@ element get_front(DequeType* q) {
 }
 element get_rear(DequeType* q) {
 	if (is_empty(q)) {
-		error("큐가 공백상태입니다.");
+		error("덱이 공백상태입니다.");
 		return -1;
 	}
 	element item = q->data[q->rear];
