@@ -226,7 +226,7 @@ int main(){
 
 ```   
 10.   
-예시 코드:
+예시 코드:   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -317,6 +317,7 @@ int main() {
 }
 ```
 11.   
+예시 코드:   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
