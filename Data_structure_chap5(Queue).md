@@ -435,8 +435,8 @@ void print_deque(DequeType* q) {
 }
 
 int main() {
-	DequeType q;
-	init_deque(&q);
+	DequeType d;
+	init_deque(&d);
 	
 	check_palindrome("madam, I'm Adam");
 	return 0;
