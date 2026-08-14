@@ -226,6 +226,7 @@ int main(){
 
 ```   
 10.   
+예시 코드:
 ```c
 #include <stdio.h>
 #include <stdlib.h>
