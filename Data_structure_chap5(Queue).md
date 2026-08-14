@@ -119,6 +119,7 @@ int main() {
 }
 ``` 
 9.   
+예시코드:   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
