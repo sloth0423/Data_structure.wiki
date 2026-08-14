@@ -224,4 +224,94 @@ int main(){
 	return 0;
 }
 
+```   
+10.   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#define MAX_QUEUE_SIZE 5
+
+typedef int element;
+
+typedef struct QueueTypeTag {
+	int front;
+	int rear;
+	element data[MAX_QUEUE_SIZE];
+}QueueType;
+void error(const char* message) {
+	fprintf(stderr, "%s\n", message);
+	exit(1);
+}
+void init_queue(QueueType* q) {
+	q->front = 0;
+	q->rear = 0;
+}
+int is_empty(QueueType* q) {
+	return (q->front == q->rear);
+}
+int is_full(QueueType* q) {
+	return ((q->rear + 1) % MAX_QUEUE_SIZE == q->front);
+}
+void enqueue(QueueType* q, element item) {
+	if (is_full(q)) {
+		error("큐가 포화상태입니다.");
+		return;
+	}
+	q->rear = (q->rear + 1) % MAX_QUEUE_SIZE;
+	q->data[q->rear] = item;
+}
+element dequeue(QueueType* q) {
+	if (is_empty(q)) {
+		error("큐가 공백상태입니다.");
+		return -1;
+	}
+	q->front = (q->front + 1) % MAX_QUEUE_SIZE;
+	element item = q->data[q->front];
+	return item;
+}
+element peek(QueueType* q) {
+	if (is_empty(q)) {
+		error("큐가 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[(q->front + 1) % MAX_QUEUE_SIZE];
+	return item;
+}
+void print_queue(QueueType* q) {
+	printf("front=%d rear=%d = ", q->front, q->rear);
+	if (!is_empty(q)) {
+		int i = q->front;
+		do {
+			i = (i + 1) % MAX_QUEUE_SIZE;
+			printf("%d | ", q->data[i]);
+			if (i == q->rear)
+				break;
+		} while (i != q->front);
+	}
+	printf("\n");
+}
+element fib(int arg) {
+	QueueType q;
+	init_queue(&q);
+
+	enqueue(&q, 0);
+	enqueue(&q, 1);
+	if (arg == 0) return 0;
+	if (arg == 1) return 1;
+	int var1, var2, rslt= 0;
+	for (int i = 1; i < arg; i++) {
+		var1 = dequeue(&q);
+		var2 = peek(&q);
+		rslt = var1 + var2;
+		enqueue(&q, rslt);
+	}
+	return rslt;
+}
+
+int main() {
+	printf("%d\n", fib(3));
+	printf("%d\n", fib(4));
+
+	return 0;
+}
 ```
