@@ -443,6 +443,7 @@ int main() {
 }
 ```
 12.   
+예시 코드:   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
