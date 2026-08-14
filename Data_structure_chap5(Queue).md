@@ -316,3 +316,128 @@ int main() {
 	return 0;
 }
 ```
+11.   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAX_DEQUE_SIZE 100
+
+typedef char element;
+typedef struct DequeTypeTag {
+	int front;
+	int rear;
+	element data[MAX_DEQUE_SIZE];
+}DequeType;
+
+void error(const char* message) {
+	fprintf(stderr, "%s\n", message);
+	exit(1);
+}
+void init_deque(DequeType* q) {
+	q->front = 0;
+	q->rear = 0;
+}
+int is_empty(DequeType* q) {
+	return (q->front == q->rear);
+}
+int is_full(DequeType* q) {
+	return ((q->rear + 1) % MAX_DEQUE_SIZE == q->front);
+}
+void add_front(DequeType* q, element item) {
+	if (is_full(q)) {
+		error("큐가 포화상태입니다.");
+		return;
+	}
+	q->data[q->front] = item;
+	q->front = (q->front - 1 + MAX_DEQUE_SIZE) % MAX_DEQUE_SIZE; 
+	// 음수가 되면 %연산이 안되기 때문에 MAX_DEQUE_SIZE를 더해준다.
+}
+void add_rear(DequeType* q, element item) {
+	if (is_full(q)) {
+		error("큐가 포화상태입니다.");
+		return;
+	}
+	q->rear = (q->rear + 1) % MAX_DEQUE_SIZE;
+	q->data[q->rear] = item;
+}
+element delete_front(DequeType* q) {
+	if (is_empty(q)) {
+		error("큐가 공백상태입니다.");
+		return -1;
+	}
+	q->front = (q->front + 1) % MAX_DEQUE_SIZE;
+	element item = q->data[q->front];
+	return item;
+}
+element delete_rear(DequeType* q) {
+	if (is_empty(q)) {
+		error("큐가 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[q->rear];
+	q->rear = (q->rear - 1 + MAX_DEQUE_SIZE) % MAX_DEQUE_SIZE;
+	// 음수가 되면 %연산이 안되기 때문에 MAX_DEQUE_SIZE를 더해준다.
+	return item;
+}
+element get_front(DequeType* q) {
+	if (is_empty(q)) {
+		error("큐가 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[(q->front + 1) % MAX_DEQUE_SIZE];
+	return item;
+}
+element get_rear(DequeType* q) {
+	if (is_empty(q)) {
+		error("큐가 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[q->rear];
+	return item;
+}
+void check_palindrome(const char* str) {
+	DequeType d;
+	init_deque(&d);
+	int len = strlen(str);
+	char ch, ch_front, ch_rear;
+	for (int i = 0; i < len; i++) {
+		ch = str[i];
+			if (ch != '\0' && ch != ' ' && ch != '.' && ch != '\'' && ch != '"' && ch != ',') {
+				if (ch >= 'A' && ch <= 'Z') ch += 32;
+				add_rear(&d, ch);
+			}
+	}
+	while(!is_empty(&d)) {
+		ch_front = delete_front(&d);
+		if (is_empty(&d)) break;
+		ch_rear = delete_rear(&d);
+		if (ch_front != ch_rear) {
+			printf("회문이 아닙니다.\n");
+			return;
+		}
+	}
+	printf("회문입니다.\n");
+}
+void print_deque(DequeType* q) {
+	printf("front=%d rear=%d = ", q->front, q->rear);
+	if (!is_empty(q)) {
+		int i = q->front;
+		do {
+			i = (i + 1) % MAX_DEQUE_SIZE;
+			printf("%c | ", q->data[i]);
+			if (i == q->rear)
+				break;
+		} while (i != q->front);
+	}
+	printf("\n");
+}
+
+int main() {
+	DequeType q;
+	init_deque(&q);
+	
+	check_palindrome("madam, I'm Adam");
+	return 0;
+}
+```
