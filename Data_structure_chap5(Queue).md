@@ -442,3 +442,156 @@ int main() {
 	return 0;
 }
 ```
+12.   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#define MAX_DEQUE_SIZE 20
+
+typedef int element;
+typedef struct DequeTypeTag {
+	int front;
+	int rear;
+	element data[MAX_DEQUE_SIZE];
+}DequeType;
+
+void error(const char* message) {
+	fprintf(stderr, "%s\n", message);
+	exit(1);
+}
+void init_deque(DequeType* q) {
+	q->front = 0;
+	q->rear = 0;
+}
+int is_empty(DequeType* q) {
+	return (q->front == q->rear);
+}
+int is_full(DequeType* q) {
+	return ((q->rear + 1) % MAX_DEQUE_SIZE == q->front);
+}
+void add_front(DequeType* q, element item) {
+	if (is_full(q)) {
+		error("덱이 포화상태입니다.");
+		return;
+	}
+	q->data[q->front] = item;
+	q->front = (q->front - 1 + MAX_DEQUE_SIZE) % MAX_DEQUE_SIZE;
+	// 음수가 되면 %연산이 안되기 때문에 MAX_DEQUE_SIZE를 더해준다.
+}
+void add_rear(DequeType* q, element item) {
+	if (is_full(q)) {
+		error("덱이 포화상태입니다.");
+		return;
+	}
+	q->rear = (q->rear + 1) % MAX_DEQUE_SIZE;
+	q->data[q->rear] = item;
+}
+element delete_front(DequeType* q) {
+	if (is_empty(q)) {
+		error("덱이 공백상태입니다.");
+		return -1;
+	}
+	q->front = (q->front + 1) % MAX_DEQUE_SIZE;
+	element item = q->data[q->front];
+	return item;
+}
+element delete_rear(DequeType* q) {
+	if (is_empty(q)) {
+		error("덱이 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[q->rear];
+	q->rear = (q->rear - 1 + MAX_DEQUE_SIZE) % MAX_DEQUE_SIZE;
+	// 음수가 되면 %연산이 안되기 때문에 MAX_DEQUE_SIZE를 더해준다.
+	return item;
+}
+element get_front(DequeType* q) {
+	if (is_empty(q)) {
+		error("덱이 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[(q->front + 1) % MAX_DEQUE_SIZE];
+	return item;
+}
+element get_rear(DequeType* q) {
+	if (is_empty(q)) {
+		error("덱이 공백상태입니다.");
+		return -1;
+	}
+	element item = q->data[q->rear];
+	return item;
+}
+int get_count(DequeType* d) {
+	if (d->front > d->rear) {
+		return MAX_DEQUE_SIZE + d->rear - d->front;
+	}
+	return d->rear - d->front;
+}
+
+void print_deque(DequeType* q) {
+	printf("front=%d rear=%d = ", q->front, q->rear);
+	if (!is_empty(q)) {
+		int i = q->front;
+		do {
+			i = (i + 1) % MAX_DEQUE_SIZE;
+			printf("%d | ", q->data[i]);
+			if (i == q->rear)
+				break;
+		} while (i != q->front);
+	}
+	printf("\n");
+}
+
+int main() {
+	DequeType d1, d2, d3;
+	init_deque(&d1);
+	init_deque(&d2);
+	init_deque(&d3);
+	int simulation_times = 30;
+	int clock = 0;
+	srand(time(NULL));
+	int d1_qty = rand() % 15;
+	int d2_qty = rand() % 15;
+	int d3_qty = rand() % 15;
+	for (int i = 0; i < d1_qty; i++) {
+		add_rear(&d1, i);
+	}
+	for (int i = 0; i < d2_qty; i++) {
+		add_rear(&d2, i);
+	}
+	for (int i = 0; i < d3_qty; i++) {
+		add_rear(&d3, i);
+	}
+	for(; clock < simulation_times; clock++){
+		if (is_empty(&d1) && is_empty(&d2) && is_empty(&d3))
+			break;
+		if (is_empty(&d1)) {
+			(get_count(&d2) > get_count(&d3)) ? add_rear(&d1, delete_rear(&d2)):add_rear(&d1, delete_rear(&d3));
+		}
+		if (is_empty(&d2)) {
+			(get_count(&d1) > get_count(&d3)) ? add_rear(&d2, delete_rear(&d1)) : add_rear(&d2, delete_rear(&d3));
+		}
+		if (is_empty(&d3)) {
+			(get_count(&d1) > get_count(&d2)) ? add_rear(&d3, delete_rear(&d1)) : add_rear(&d3, delete_rear(&d2));
+		}
+		printf("일하기 전");
+		print_deque(&d1);
+		print_deque(&d2);
+		print_deque(&d3);
+		printf("\n");
+		delete_front(&d1);
+		delete_front(&d2);
+		delete_front(&d3);
+		printf("일한 후");
+		print_deque(&d1);
+		print_deque(&d2);
+		print_deque(&d3);
+		printf("\n");
+	}
+
+	return 0;
+}
+
+```
