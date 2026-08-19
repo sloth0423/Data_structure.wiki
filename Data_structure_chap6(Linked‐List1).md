@@ -267,3 +267,125 @@ int main() {
 }
 
 ```
+11.   
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef int element;
+typedef struct ListNodeTag {
+	element data;
+	ListNodeTag *link;
+}ListNode;
+
+ListNode *ins_first(ListNode *head, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = head;
+	head = p;
+	return head;
+}
+ListNode *ins(ListNode *head, ListNode *pre, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = pre->link;
+	pre->link = p;
+	return head;
+}
+ListNode *del_first(ListNode *head) {
+	ListNode *p;
+	if (head == NULL) return NULL;
+	p = head;
+	head = head->link;
+	free(p);
+	return head;
+}
+ListNode *del(ListNode *head, ListNode *pre) {
+	ListNode *p;
+	if (pre->link == NULL) return head;
+	p = pre->link;
+	pre->link = p->link;
+	free(p);
+	return head;
+}
+element get_entry(ListNode *head, int index) {
+	ListNode *p;
+	if (index < 0 || head == NULL) return -1;
+	p = head;
+	for (int i = 0; i < index; i++) {
+		if (p->link == NULL) return -1;
+		p = p->link;
+	}
+	return p->data;
+}
+int get_length(ListNode *head) {
+	int len = 0;
+	ListNode *p = head;
+	while (p != NULL) {
+		len++;
+		p = p->link;
+	}
+	return len;
+}
+int get_sum(ListNode *head) {
+	int sum = 0;
+	ListNode *p = head;
+	while (p != NULL) {
+		sum += p->data;
+		p = p->link;
+	}
+	return sum;
+}
+ListNode *reverse_list(ListNode *head) {
+	if (head == NULL) return NULL;
+	ListNode *p1, *p2, *p3;
+	p1 = head;
+	p2 = NULL;
+	while (p1 != NULL) {
+		p3 = p2;
+		p2 = p1;
+		p1 = p1->link;
+		p2->link = p3;
+	}
+	return p2;
+}
+void print_list(ListNode *head) {
+	if (head == NULL) return;
+	ListNode *p = head;
+	printf("%d", p->data);
+	p = p->link;
+	while (p != NULL) {
+		printf("->");
+		printf("%d", p->data);
+		p = p->link;
+	}
+}
+ListNode *create_list(ListNode *head) {
+	ListNode *p = head;
+	int num1 = 0;
+	element num2 = 0;
+	printf("노드의 개수: ");
+	scanf_s("%d", &num1);
+	for (int i = 1; i <= num1; i++) {
+		printf("노드 #%d 데이터: ", i);
+		scanf_s("%d", &num2);
+		head = ins_first(head, num2);
+	}
+	printf("연결 리스트의 데이터 합: %d", get_sum(head));
+	printf("\n");
+	return head;
+}
+
+int main() {
+	ListNode *head1 = NULL;
+	head1 = create_list(head1);
+	while (head1 != NULL) {
+		head1 = del_first(head1);
+	}
+	return 0;
+}
+```
