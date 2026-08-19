@@ -102,26 +102,7 @@ int get_length(ListNode *head) {
 	}
 	return len;
 }
-ListNode *search_element(ListNode *head, element item) {
-	ListNode *p;
-	if (head == NULL) return NULL;
-	p = head;
-	while (p != NULL) {
-		if (p->data == item) return p;
-		p = p->link;
-	}
-	return NULL;
-}
-ListNode *concat_list(ListNode *head1, ListNode *head2) {
-	if (head1 == NULL) return head2;
-	if (head2 == NULL) return head1;
-	ListNode *p = head1;
-	while (p->link != NULL) {
-		p = p->link;
-	}
-	p->link = head2;
-	return head1;
-}
+
 ListNode *reverse_list(ListNode *head) {
 	if (head == NULL) return NULL;
 	ListNode *p1, *p2, *p3;
