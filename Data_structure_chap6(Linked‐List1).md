@@ -17,4 +17,156 @@ n번째 요소를 가장 빠르게 탐색할 수 있는 자료구조는 배열�
 단순 연결 리스트에서 마지막 노드의 링크가 NULL 포인터가 됩니다. 따라서 last->link = NULL이 참이 됩니다.   
 답: (3)   
 
-4.  
+4.    
+단순 연결 리스트에서 현재 노드의 링크가 다음 노드를 가리키게 됩니다. 따라서 p->link를 p에 할당해주어야 합니다.   
+답: (c)   
+
+5.   
+4번에서 상술한 바와 같습니다.   
+답: p = p->link;   
+
+6.   
+단순 연결 리스트에서 일반적으로 이전 노드로 가는 방법은 없으나(제가 모르는 방법이 또 있지 않다면), 이 문제에서는 p가 이전 노드를 가리켜주고 있으므로 p가 가리키는 주소값을 q에 할당해주면 됩니다.   
+답: q = p;   
+
+7.   
+저 코드를 한국어로 번역하면 p에 list->head를 할당한 뒤 p에 p의 링크가 가리키는 주소값을 할당하는 것을 반복하고 p의 링크가 NULL이 되면 멈추는 것입니다. p가 D를 data로 가지는 노드를 가리키게 되면 p->link가 NULL이 되므로 이 코드의 동작이 끝난 뒤에 p는 D를 data로 가지는 노드를 가리키게 됩니다.   
+
+8.   
+6번에서 상술한 바와 같이 단순 연결 리스트에서 일반적으로 이전 노드로 가는 방법이 없기 때문에 마지막 노드를 삭제하는 연산을 하게되면 last가 삭제한 후의 마지막 요소를 가리키게 하기 위해서 다시 처음부터 마지막 요소까지 링크를 따라 이동해야 하므로 O(n) 시간이 걸리게 됩니다.   
+답: (4)   
+
+9.   
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef int element;
+typedef struct ListNodeTag {
+	element data;
+	ListNodeTag *link;
+}ListNode;
+
+ListNode *ins_first(ListNode *head, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = head;
+	head = p;
+	return head;
+}
+ListNode *ins(ListNode *head, ListNode *pre, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = pre->link;
+	pre->link = p;
+	return head;
+}
+ListNode *del_first(ListNode *head) {
+	ListNode *p;
+	if (head == NULL) return NULL;
+	p = head;
+	head = head->link;
+	free(p);
+	return head;
+}
+ListNode *del(ListNode *head, ListNode *pre) {
+	ListNode *p;
+	if (pre->link == NULL) return head;
+	p = pre->link;
+	pre->link = p->link;
+	free(p);
+	return head;
+}
+element get_entry(ListNode *head, int index) {
+	ListNode *p;
+	if (index < 0 || head == NULL) return -1;
+	p = head;
+	for (int i = 0; i < index; i++) {
+		if (p->link == NULL) return -1;
+		p = p->link;
+	}
+	return p->data;
+}
+int get_length(ListNode *head) {
+	int len = 0;
+	ListNode *p = head;
+	while (p != NULL) {
+		len++;
+		p = p->link;
+	}
+	return len;
+}
+ListNode *search_element(ListNode *head, element item) {
+	ListNode *p;
+	if (head == NULL) return NULL;
+	p = head;
+	while (p != NULL) {
+		if (p->data == item) return p;
+		p = p->link;
+	}
+	return NULL;
+}
+ListNode *concat_list(ListNode *head1, ListNode *head2) {
+	if (head1 == NULL) return head2;
+	if (head2 == NULL) return head1;
+	ListNode *p = head1;
+	while (p->link != NULL) {
+		p = p->link;
+	}
+	p->link = head2;
+	return head1;
+}
+ListNode *reverse_list(ListNode *head) {
+	if (head == NULL) return NULL;
+	ListNode *p1, *p2, *p3;
+	p1 = head;
+	p2 = NULL;
+	while (p1 != NULL) {
+		p3 = p2;
+		p2 = p1;
+		p1 = p1->link;
+		p2->link = p3;
+	}
+	return p2;
+}
+void print_list(ListNode *head) {
+	if (head == NULL) return;
+	ListNode *p = head;
+	printf("%d", p->data);
+	p = p->link;
+	while (p != NULL) {
+		printf("->");
+		printf("%d", p->data);
+		p = p->link;
+	}
+}
+ListNode *create_list(ListNode *head) {
+	ListNode *p = head;
+	int num1 = 0;
+	element num2 = 0;
+	printf("노드의 개수: ");
+	scanf_s("%d", &num1);
+	for (int i = 1; i <= num1; i++) {
+		printf("노드 #%d 데이터: ", i);
+		scanf_s("%d", &num2);
+		head = ins_first(head, num2);
+	}
+	head = reverse_list(head);
+	print_list(head);
+	printf("\n");
+	return head;
+}
+
+int main() {
+	ListNode *head1 = NULL;
+	head1 = create_list(head1);
+	while (head1 != NULL) {
+		head1 = del_first(head1);
+	}
+	return 0;
+} 
+```
