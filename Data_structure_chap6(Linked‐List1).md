@@ -539,3 +539,109 @@ ListNode *del_element(ListNode *head, element item) {
 	return head;
 }
 ```
+14.   
+예시  코드:    
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct elementTag {
+	const char* name;
+	int age;
+	float height;
+}element;
+typedef struct ListNodeTag {
+	element data;
+	struct ListNodeTag *link;
+}ListNode;
+
+ListNode *ins_first(ListNode *head, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = head;
+	head = p;
+	return head;
+}
+ListNode *ins(ListNode *head, ListNode *pre, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = pre->link;
+	pre->link = p;
+	return head;
+}
+ListNode *del_first(ListNode *head) {
+	ListNode *p;
+	if (head == NULL) return NULL;
+	p = head;
+	head = head->link;
+	free(p);
+	return head;
+}
+ListNode *del(ListNode *head, ListNode *pre) {
+	ListNode *p;
+	if (pre->link == NULL) return head;
+	p = pre->link;
+	pre->link = p->link;
+	free(p);
+	return head;
+}
+//element get_entry(ListNode *head, int index) {
+//	ListNode *p;
+//	if (index < 0 || head == NULL) return -1;
+//	p = head;
+//	for (int i = 0; i < index; i++) {
+//		if (p->link == NULL) return -1;
+//		p = p->link;
+//	}
+//	return p->data;
+//}
+ListNode *reverse_list(ListNode *head) {
+	if (head == NULL) return NULL;
+	ListNode *p1, *p2, *p3;
+	p1 = head;
+	p2 = NULL;
+	while (p1 != NULL) {
+		p3 = p2;
+		p2 = p1;
+		p1 = p1->link;
+		p2->link = p3;
+	}
+	return p2;
+}
+void print_list(ListNode *head) {
+	if (head == NULL) return;
+	ListNode *p = head;
+	printf("%s ", p->data.name);
+	printf("%d ", p->data.age);
+	printf("%lf", p->data.height);
+	p = p->link;
+	while (p != NULL) {
+		printf("->");
+		printf("%s ", p->data.name);
+		printf("%d ", p->data.age);
+		printf("%lf", p->data.height);
+		p = p->link;
+	}
+}
+
+int main() {
+	ListNode *head1 = NULL;
+	element s = {"choi", 30, 1.3};
+	head1 =ins_first(head1, s);
+	s = { "lee", 48, 1.4 };
+	head1 = ins_first(head1, s);
+	s = { "park", 27, 1.2 };
+	head1 = ins_first(head1, s);
+	s = { "kim", 34, 1.7 };
+	head1 = ins_first(head1, s);
+	print_list(head1);
+	while (head1 != NULL) {
+		head1 = del_first(head1);
+	}
+	return 0;
+}
+```
+15.   
