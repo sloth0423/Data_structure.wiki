@@ -645,3 +645,118 @@ int main() {
 }
 ```
 15.   
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef int element;
+typedef struct rsltTag{
+	int max;
+	int min;
+}rslt;
+typedef struct ListNodeTag {
+	element data;
+	ListNodeTag *link;
+}ListNode;
+
+ListNode *ins_first(ListNode *head, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = head;
+	head = p;
+	return head;
+}
+ListNode *ins(ListNode *head, ListNode *pre, element item) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) return head;
+	p->data = item;
+	p->link = pre->link;
+	pre->link = p;
+	return head;
+}
+ListNode *del_first(ListNode *head) {
+	ListNode *p;
+	if (head == NULL) return NULL;
+	p = head;
+	head = head->link;
+	free(p);
+	return head;
+}
+ListNode *del(ListNode *head, ListNode *pre) {
+	ListNode *p;
+	if (pre->link == NULL) return head;
+	p = pre->link;
+	pre->link = p->link;
+	free(p);
+	return head;
+}
+element get_entry(ListNode *head, int index) {
+	ListNode *p;
+	if (index < 0 || head == NULL) return -1;
+	p = head;
+	for (int i = 0; i < index; i++) {
+		if (p->link == NULL) return -1;
+		p = p->link;
+	}
+	return p->data;
+}
+ListNode *reverse_list(ListNode *head) {
+	if (head == NULL) return NULL;
+	ListNode *p1, *p2, *p3;
+	p1 = head;
+	p2 = NULL;
+	while (p1 != NULL) {
+		p3 = p2;
+		p2 = p1;
+		p1 = p1->link;
+		p2->link = p3;
+	}
+	return p2;
+}
+int search_max_min(ListNode *head, rslt* rslt) {
+	if (head == NULL || rslt == NULL) return -1;
+	rslt->min = head->data;
+	rslt->max = head->data;
+	ListNode *p = head->link;
+	while (p != NULL) {
+		if (rslt->min > p->data) {
+			rslt->min = p->data;
+		}
+		if (rslt->max < p->data) {
+			rslt->max = p->data;
+		}
+		p = p->link;
+	}
+	return 0;
+}
+void print_list(ListNode *head) {
+	if (head == NULL) return;
+	ListNode *p = head;
+	printf("%d", p->data);
+	p = p->link;
+	while (p != NULL) {
+		printf("->");
+		printf("%d", p->data);
+		p = p->link;
+	}
+}
+int main() {
+	ListNode *head1 = NULL;
+	rslt rslt1;
+	head1 = ins_first(head1, 2);
+	head1 = ins_first(head1, 123213);
+	head1 = ins_first(head1, -123123);
+	head1 = ins_first(head1, 3);
+	head1 = ins_first(head1, 8);
+	if (search_max_min(head1, &rslt1) == 0) {
+		printf("연결 리스트의 값들 중 최솟값은 %d이고 최댓값은 %d입니다.\n", rslt1.min, rslt1.max);
+	}
+	while (head1 != NULL) {
+		head1 = del_first(head1);
+	}
+	return 0;
+}
+```
