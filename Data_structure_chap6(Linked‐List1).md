@@ -775,3 +775,35 @@ ListNode *del_even_node(ListNode *head) {
 	return head;
 }
 ```
+17.   
+연결 리스트에 하나의 데이터를 추가하는 시간은 O(1)시간이 소요되고, alternate함수는 리스트 A, B의 전체 데이터를 C에 옮긴다고 생각 할 수 있으므로 A와 B의 전체 데이터 수를 N이라고 할 때 시간 복잡도는 O(n)이 됩니다. 
+예시 코드:   
+```c
+ListNode *alternate(ListNode *head1, ListNode *head2) {
+	ListNode *head3 = NULL;
+	ListNode *s = NULL;
+	ListNode *p = head1;
+	ListNode *q = head2;
+	while (p != NULL || q != NULL) {
+		if (p != NULL) {
+			ListNode *r = (ListNode *)malloc(sizeof(ListNode));
+			r->data = p->data;
+			r->link = NULL;
+			if (head3 == NULL) head3 = r;
+			else s->link = r;
+			s = r;
+			p = p->link;
+		}
+		if (q != NULL) {
+			ListNode *r = (ListNode *)malloc(sizeof(ListNode));
+			r->data = q->data;
+			r->link = NULL;
+			if (head3 == NULL) head3 = r;
+			else s->link = r;
+			s = r;
+			q = q->link;
+		}
+	}
+	return head3;
+}
+```
