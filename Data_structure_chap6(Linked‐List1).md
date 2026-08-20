@@ -781,26 +781,30 @@ ListNode *del_even_node(ListNode *head) {
 ```c
 ListNode *alternate(ListNode *head1, ListNode *head2) {
 	ListNode *head3 = NULL;
-	ListNode *s = NULL;
 	ListNode *p = head1;
 	ListNode *q = head2;
+	ListNode *r = NULL;
 	while (p != NULL || q != NULL) {
 		if (p != NULL) {
-			ListNode *r = (ListNode *)malloc(sizeof(ListNode));
-			r->data = p->data;
-			r->link = NULL;
-			if (head3 == NULL) head3 = r;
-			else s->link = r;
-			s = r;
+			if (head3 == NULL) {
+				head3 = p;
+				r = p;
+			}
+			else {
+				r->link = p;
+				r = p;
+			}
 			p = p->link;
 		}
 		if (q != NULL) {
-			ListNode *r = (ListNode *)malloc(sizeof(ListNode));
-			r->data = q->data;
-			r->link = NULL;
-			if (head3 == NULL) head3 = r;
-			else s->link = r;
-			s = r;
+			if (head3 == NULL) {
+				head3 = q;
+				r = q;
+			}
+			else {
+				r->link = q;
+				r = q;
+			}
 			q = q->link;
 		}
 	}
