@@ -760,3 +760,18 @@ int main() {
 	return 0;
 }
 ```
+16.   
+예시 코드:   
+```c
+ListNode *del_even_node(ListNode *head) {
+	if (head == NULL) return NULL;
+	ListNode *p = head;
+	while (p != NULL && p->link != NULL) {
+		ListNode *q = p->link;
+		p->link = q->link;
+		p = p->link;
+		free(q);
+	}
+	return head;
+}
+```
