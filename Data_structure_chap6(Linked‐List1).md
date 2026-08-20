@@ -390,6 +390,7 @@ int main() {
 }
 ```
 12.   
+예시 코드:   
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -511,5 +512,30 @@ int main() {
 		head1 = del_first(head1);
 	}
 	return 0;
+}
+```
+13.   
+예시 코드:   
+```c
+ListNode *del_element(ListNode *head, element item) {
+	if (head == NULL) return NULL;
+	if (head->data == item) {
+		ListNode *q;
+		q = head;
+		head = head->link;
+		free(q);
+		return head;
+	}
+	ListNode *p = head;
+	while (p->link != NULL) {
+		if (p->link->data == item) {
+			ListNode *q = p->link;
+			p->link = q->link;
+			free(q);
+			return head;
+		}
+		p = p->link;
+	}
+	return head;
 }
 ```
