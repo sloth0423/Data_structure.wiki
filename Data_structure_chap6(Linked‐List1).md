@@ -776,7 +776,7 @@ ListNode *del_even_node(ListNode *head) {
 }
 ```
 17.   
-연결 리스트에 하나의 데이터를 추가하는 시간은 O(1)시간이 소요되고, alternate함수는 리스트 A, B의 전체 데이터를 C에 옮긴다고 생각 할 수 있으므로 A와 B의 전체 데이터 수를 N이라고 할 때 시간 복잡도는 O(n)이 됩니다. 
+연결 리스트의 마지막 노드를 가리켜주는 포인터 변수가 존재할 때 연결 리스트의 마지막에 데이터를 추가하는 것은 O(1)시간이 소요되고, alternate함수는 리스트 A, B의 전체 데이터를 C에 추가한다고 생각 할 수 있으므로 A와 B의 전체 데이터 수를 N이라고 할 때 시간 복잡도는 O(n)이 됩니다. 
 예시 코드:   
 ```c
 ListNode *alternate(ListNode *head1, ListNode *head2) {
