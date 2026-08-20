@@ -811,3 +811,48 @@ ListNode *alternate(ListNode *head1, ListNode *head2) {
 	return head3;
 }
 ```
+18.   
+17번에서 매 반복마다 a에 있는 노드들과 b에 있는 노드들 중 먼저 삽입할 노드를 고르는 로직이 추가되었고, 이 로직은 한 번의 반복마다 O(1)시간을 소요합니다. 따라서 전체 함수의 시간 복잡도는 17번과 똑같이 a, b의 전체 데이터 수에 비례한 O(n)의 시간 복잡도를 가지게 됩니다.  
+예시 코드:   
+```c
+ListNode *merge(ListNode *head1, ListNode *head2) {
+	if (head1 == NULL) return head2;
+	if (head2 == NULL) return head1;
+
+	ListNode *head3 = NULL;
+	ListNode *p = head1;
+	ListNode *q = head2;
+	ListNode *r = NULL;
+	while (p != NULL && q != NULL) {
+		if (p->data > q->data) {
+			if (q != NULL) {
+				if (head3 == NULL) {
+					head3 = q;
+					r = q;
+				}
+				else {
+					r->link = q;
+					r = q;
+				}
+				q = q->link;
+			}
+		}
+		else if (p->data <= q->data) {
+			if (p != NULL) {
+				if (head3 == NULL) {
+					head3 = p;
+					r = p;
+				}
+				else {
+					r->link = p;
+					r = p;
+				}
+				p = p->link;
+			}
+		}
+	}
+	if (p != NULL) r->link = p;
+	else if (q != NULL) r->link = q;
+	return head3;
+}
+```
