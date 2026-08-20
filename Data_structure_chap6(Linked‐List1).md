@@ -856,3 +856,45 @@ ListNode *merge(ListNode *head1, ListNode *head2) {
 	return head3;
 }
 ```
+19.   
+17번, 18번과 다르게 이 함수가 C를 변경하면 안된다는 조건이 붙었습니다.
+하지만 제가 생각한 것이 맞다면 C의 노드들을 이동시키면 무조건 C가 변경되게 될 수 밖에 없는 것 같습니다.
+따라서 반복할 때마다 새 노드를 만들고 데이터만 붙여온 뒤 리스트에 연결하도록 만들었습니다.
+예시 코드:   
+```c
+void split(ListNode *C, ListNode **A, ListNode **B) {
+	ListNode *p = C;
+	ListNode *q = NULL;
+	ListNode *r = NULL;
+	ListNode *s = NULL;
+	int num = 1;
+	while (p != NULL) {
+		if(num % 2 == 1){ // 홀수 일 때
+			s = (ListNode *)malloc(sizeof(ListNode));
+			s->data = p->data;
+			s->link = NULL;
+			if (*A == NULL) {
+				*A = s;
+			}
+			else {
+				q->link = s;
+			}
+			q = s;
+		}
+		else { // 짝수 일 때
+			s = (ListNode *)malloc(sizeof(ListNode));
+			s->data = p->data;
+			s->link = NULL;
+			if (*B == NULL) {
+				*B = s;
+			}
+			else {
+				r->link = s;
+			}
+			r = s;
+		}
+		p = p->link;
+		num++;
+	}
+}
+```
