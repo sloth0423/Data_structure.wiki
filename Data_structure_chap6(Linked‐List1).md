@@ -1068,7 +1068,7 @@ int poly_eval(ListType *poly, int var) {
 }
 ```
 22.   
-is_in_list(list, item)연산은 인자로 받는 list가 정렬되어 있기 때문에 이진 탐색을 이용하면 시간 복잡도를 O(log n)으로 줄일 수 있으나 이진 탐색은 chap13에서 다루는 것 같아 일단은 선형 탐색으로 구현하였습니다.
+is_in_list(list, item)연산은 인자로 받는 list가 정렬되어 있기 때문에 이진 탐색을 이용하면 시간 복잡도를 O(log n)으로 줄일 수 있으나 이진 탐색은 chap13에서 다루는 것 같아 일단은 선형 탐색으로 구현하였습니다.   
 예시 코드:   
 ```c
 #include <stdio.h>
