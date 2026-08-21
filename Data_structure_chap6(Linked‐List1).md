@@ -1067,3 +1067,112 @@ int poly_eval(ListType *poly, int var) {
 	return rslt;
 }
 ```
+22.   
+is_in_list(list, item)연산은 인자로 받는 list가 정렬되어 있기 때문에 이진 탐색을 이용하면 시간 복잡도를 O(log n)으로 줄일 수 있으나 이진 탐색은 chap13에서 다루는 것 같아 일단은 선형 탐색으로 구현하였습니다.
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#define MAX_ARRAY_SIZE 100
+typedef int element;
+typedef struct arrayTag{
+	element data[MAX_ARRAY_SIZE];
+	int size;
+}array;
+
+void add(array *arr, int item) {
+	if (arr->size >= MAX_ARRAY_SIZE) {
+		fprintf(stderr, "리스트가 포화상태입니다.");
+		exit(1);
+	}
+	for (int i = 0; i < arr->size; i++) {
+		if (arr->data[i] >= item) {
+			for (int j = arr->size; j > i; j--) {
+				arr->data[j] = arr->data[j - 1];
+			}
+			arr->data[i] = item;
+			arr->size++;
+			return;
+		}
+	}
+	arr->data[arr->size++] = item;
+}
+void delete_element(array *arr, int item) {
+	for (int i = 0; i < arr->size - 1; i++) {
+		if (item == arr->data[i]) {
+			for (int j = i; j < arr->size; j++) {
+				arr->data[j] = arr->data[j + 1];
+			}
+			arr->size--;
+			return;
+		}
+	}
+}
+void clear(array *arr) { // clear함수이자 초기화 함수
+	if (arr == NULL) return;
+	arr->size = 0;
+}
+void is_in_list(array *arr, int item) {
+	for (int i = 0; i < arr->size; i++) {
+		if (item == arr->data[i]) {
+			printf("리스트 안에 %d가 있습니다.\n", item);
+			return;
+		}
+	}
+	printf("리스트 안에 %d가 없습니다.\n", item);
+}
+int get_length(array *arr) {
+	return arr->size;
+}
+void is_empty(array *arr) {
+	if (arr->size == 0) {
+		printf("리스트가 공백상태입니다.\n");
+	}
+	else {
+		printf("리스트가 공백상태가 아닙니다.\n");
+	}
+}
+void is_full(array *arr) {
+	if (arr->size == MAX_ARRAY_SIZE) {
+		printf("리스트가 포화상태입니다.\n");
+	}
+	else {
+		printf("리스트가 포화상태가 아닙니다.\n");
+	}
+}
+void display(array *arr) {
+	for (int i = 0; i < arr->size; i++) {
+		printf("%d ", arr->data[i]);
+	}
+	printf("\n");
+}
+int main() {
+	array arr = {};
+	clear(&arr);
+	add(&arr, 1);
+	display(&arr);
+	add(&arr, 2);
+	display(&arr);
+	add(&arr, 3);
+	display(&arr);
+	add(&arr, 5);
+	display(&arr);
+	add(&arr, 6);
+	display(&arr);
+	add(&arr, 7);
+	display(&arr);
+	add(&arr, 4);
+	display(&arr);
+	delete_element(&arr, 4);
+	display(&arr);
+	is_in_list(&arr, 4);
+	is_in_list(&arr, 5);
+	printf("이 리스트의 길이는 %d입니다.\n", get_length(&arr));
+	is_empty(&arr);
+	is_full(&arr);
+	clear(&arr);
+	display(&arr);
+	is_empty(&arr);
+	return 0;
+}
+```
