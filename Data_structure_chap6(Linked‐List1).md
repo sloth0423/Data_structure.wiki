@@ -900,3 +900,152 @@ void split(ListNode *C, ListNode **A, ListNode **B) {
 ```
 20.   
 예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct elementTag {
+	int coef;
+	int expon;
+}element;
+typedef struct ListNodeTag {
+	element data;
+	struct ListNodeTag *link;
+}ListNode;
+typedef struct ListTypeTag {
+	int size;
+	ListNode *head;
+	ListNode *tail;
+}ListType;
+
+void error(const char *message) {
+	fprintf(stderr, "%s\n", message);
+	exit(1);
+}
+ListType *create_list() {
+	ListType *list = (ListType *)malloc(sizeof(ListType));
+	if (list == NULL) error("메모리 할당 오류");
+	list->size = 0;
+	list->head = NULL;
+	list->tail = NULL;
+	return list;
+}
+void ins_last(ListType *list, element *item) {
+	ListNode *node = (ListNode *)malloc(sizeof(ListNode));
+	if (node == NULL) error("메모리 할당 오류");
+	node->data.coef = item->coef;
+	node->data.expon = item->expon;
+	node->link = NULL;
+	if (list->tail == NULL) {
+		list->head = node;
+		list->tail = node;
+	}
+	else {
+		list->tail->link = node;
+		list->tail = node;
+	}
+	list->size++;
+}
+void free_list(ListType *list) {
+	if (list == NULL) return;
+	ListNode *p = list->head;
+	while (p != NULL) {
+		ListNode *next = p->link;
+		free(p);
+		p = next;
+	}
+	free(list);
+}
+void add_poly(ListType *a, ListType *b, ListType *c) {
+	element item;
+	if (a == NULL || b == NULL || c == NULL) error("error!");
+	ListNode *p = a->head;
+	ListNode *q = b->head;
+	while (p != NULL && q != NULL) {
+		if (p->data.expon == q->data.expon) {
+			item.coef = p->data.coef + q->data.coef;
+			if (item.coef == 0) {
+				p = p->link;
+				q = q->link;
+				continue;
+			}
+			item.expon = p->data.expon;
+			ins_last(c, &item);
+			p = p->link;
+			q = q->link;
+		}
+		else if (p->data.expon < q->data.expon) {
+			item.coef = q->data.coef;
+			item.expon = q->data.expon;
+			ins_last(c, &item);
+			q = q->link;
+		}
+		else {
+			item.coef = p->data.coef;
+			item.expon = p->data.expon;
+			ins_last(c, &item);
+			p = p->link;
+		}
+	}
+	while (p != NULL) {
+		item.coef = p->data.coef;
+		item.expon = p->data.expon;
+		ins_last(c, &item);
+		p = p->link;
+	}
+	while (q != NULL) {
+		item.coef = q->data.coef;
+		item.expon = q->data.expon;
+		ins_last(c, &item);
+		q = q->link;
+	}
+}
+void poly_print(ListType *a) {
+	if (a == NULL) error("parameter error");
+	ListNode *p = a->head;
+	printf("%dx^%d", p->data.coef, p->data.expon);
+	p = p->link;
+	while (p != NULL) {
+		printf(" + ");
+		printf("%dx^%d", p->data.coef, p->data.expon);
+		p = p->link;
+	}
+	printf("\n");
+}
+
+int main() {
+	ListType *a;
+	ListType *b;
+	ListType *c;
+	a = create_list();
+	b = create_list();
+	c = create_list();
+	element item = { 3, 6 };
+	ins_last(a, &item);
+	item = { 7, 3 };
+	ins_last(a, &item);
+	item = { -2, 2 };
+	ins_last(a, &item);
+	item = { -9, 0 };
+	ins_last(a, &item);
+	item = { -2, 6 };
+	ins_last(b, &item);
+	item = { -4, 4 };
+	ins_last(b, &item);
+	item = { 6, 2 };
+	ins_last(b, &item);
+	item = { 6, 1 };
+	ins_last(b, &item);
+	item = { 1, 0 };
+	ins_last(b, &item);
+	add_poly(a, b, c);
+	poly_print(a);
+	poly_print(b);
+	poly_print(c);
+
+	free_list(a);
+	free_list(b);
+	free_list(c);
+	return 0;
+}
+```
