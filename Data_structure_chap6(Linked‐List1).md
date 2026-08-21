@@ -1080,7 +1080,7 @@ typedef struct arrayTag{
 	int size;
 }array;
 
-void add(array *arr, int item) {
+void add(array *arr, element item) {
 	if (arr->size >= MAX_ARRAY_SIZE) {
 		fprintf(stderr, "리스트가 포화상태입니다.");
 		exit(1);
@@ -1097,7 +1097,7 @@ void add(array *arr, int item) {
 	}
 	arr->data[arr->size++] = item;
 }
-void delete_element(array *arr, int item) {
+void delete_element(array *arr, element item) {
 	for (int i = 0; i < arr->size - 1; i++) {
 		if (item == arr->data[i]) {
 			for (int j = i; j < arr->size; j++) {
@@ -1112,7 +1112,7 @@ void clear(array *arr) { // clear함수이자 초기화 함수
 	if (arr == NULL) return;
 	arr->size = 0;
 }
-void is_in_list(array *arr, int item) {
+void is_in_list(array *arr, element item) {
 	for (int i = 0; i < arr->size; i++) {
 		if (item == arr->data[i]) {
 			printf("리스트 안에 %d가 있습니다.\n", item);
