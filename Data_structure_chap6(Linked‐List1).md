@@ -1049,3 +1049,21 @@ int main() {
 	return 0;
 }
 ```
+21.   
+예시 코드:   
+```c
+int poly_eval(ListType *poly, int var) {
+	if (poly->head == NULL) return -1;
+	ListNode *p = poly->head;
+	int rslt = 0;
+	while (p != NULL) {
+		int tmp = 1;
+		for (int i = 0; i < p->data.expon; i++)
+			tmp *= var;
+		tmp *= p->data.coef;
+		rslt += tmp;
+		p = p->link;
+	}
+	return rslt;
+}
+```
