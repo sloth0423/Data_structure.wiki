@@ -1177,7 +1177,7 @@ int main() {
 }
 ```
 23.   
-연결 리스트는 힙에서 메모리를 동적으로 할당받기 때문에 포화상태에 도착할 일이 거의 없을 것 같아 is_full()은 구현하지 않았습니다.   
+연결 리스트를 구현할 때 메모리가 필요할 때마다 힙에서 메모리를 동적으로 할당받도록 만들었기 때문에 포화상태를 검사하는 is_full()은 구현하지 않았습니다.   
 코드 예시:   
 ```c
 #include <stdio.h>
@@ -1317,12 +1317,12 @@ int main() {
 	p->head = NULL;
 	p->tail = NULL;
 	p->size = NULL;
-	add(p, 1);
-	add(p, 2);
+	add(p, 6);
 	add(p, 3);
 	add(p, 4);
 	add(p, 5);
-	add(p, 6);
+	add(p, 2);
+	add(p, 1);
 	del_element(p, 6);
 	is_in_list(p, 5);
 	is_in_list(p, 6);
