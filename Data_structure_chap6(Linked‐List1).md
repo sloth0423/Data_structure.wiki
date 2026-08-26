@@ -1176,3 +1176,161 @@ int main() {
 	return 0;
 }
 ```
+23.   
+연결 리스트는 힙에서 메모리를 동적으로 할당받기 때문에 포화상태에 도착할 일이 거의 없을 것 같아 is_full()은 구현하지 않았습니다.   
+코드 예시:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+typedef int element;
+typedef struct ListNodeTag {
+	element data;
+	struct ListNodeTag *link;
+}ListNode;
+typedef struct ListTypeTag {
+	int size;
+	ListNode *head;
+	ListNode *tail;
+}ListType;
+void add(ListType *list, element item) {
+	if (list == NULL) return;
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	ListNode *q;
+	if (p == NULL) {
+		fprintf(stderr, "alloc error!");
+		exit(1);
+	}
+	p->data = item;
+	if (list->head == NULL) {
+		p->link = NULL;
+		list->head = p;
+		list->tail = p;
+		list->size++;
+		return;
+	}
+	q = list->head;
+	if (q->data >= item) {
+		p->link = q;
+		list->head = p;
+		list->size++;
+		return;
+	}
+	while (q->link != NULL && q->link->data < item) { 
+		q = q->link;
+	}
+	p->link = q->link;
+	q->link = p;
+	if (p->link == NULL) {
+		list->tail = p;
+	}
+	list->size++;
+}
+void del_element(ListType *list, element item) {
+	if (list == NULL || list->head == NULL) return;
+	ListNode *p = list->head;
+	ListNode *q = NULL;
+
+	while (p != NULL && p->data != item) {
+		q = p;
+		p = p->link;
+}
+	if (p == NULL) return; // 찾는 값이 없을 때
+	if (p == list->head) {
+		if (list->size == 1) { // 리스트에 단 하나의 노드만 있을 때
+			list->head = NULL;
+			list->tail = NULL;
+			free(p);
+			list->size--;
+			return;
+		}
+		list->head = p->link; // 여러 개의 노드가 있는데 첫 번째 노드를 지울 때
+		free(p);
+		list->size--;
+		return;
+	}
+	q->link = p->link;
+	free(p);
+	list->size--;
+	if (q->link == NULL) {
+		list->tail = q;
+	}
+	return;
+}
+void clear(ListType *list) {
+	if (list == NULL || list->head == NULL) return;
+	ListNode *p = list->head;
+	list->tail = NULL;
+	list->size = 0;
+	while (p != NULL) {
+		list->head = p->link;
+		free(p);
+		p = list->head;
+	}
+}
+void is_in_list(ListType *list, element item) {
+	if (list == NULL) return;
+	if (list->size == 0) {
+		printf("리스트가 공백상태입니다.\n");
+		return;
+	}
+	ListNode *p = list->head;
+	while (p != NULL) {
+		if (p->data == item) {
+			printf("리스트에 %d가 있습니다.\n", item);
+			return;
+		}
+		p = p->link;
+	}
+	printf("리스트에 %d가 없습니다.\n", item);
+}
+int get_length(ListType *list) {
+	if (list == NULL) return -1;
+	return list->size;
+}
+void is_empty(ListType *list) {
+	if (list == NULL) return;
+	if (list->size == 0) {
+		printf("리스트가 공백상태입니다.\n");
+		return;
+	}
+	printf("리스트가 공백상태가 아닙니다\n");
+}
+void display(ListType *list) {
+	if (list == NULL || list->head == NULL) return;
+	ListNode *p = list->head;
+	printf("%d", p->data);
+	p = p->link;
+	while (p != NULL) {
+		printf(" -> ");
+		printf("%d", p->data);
+		p = p->link;
+	}
+	printf("\n");
+}
+
+int main() {
+	ListType *p = (ListType *)malloc(sizeof(ListType));
+	if (p == NULL) {
+		printf("allocation error!\n");
+		exit(1);
+	};
+	p->head = NULL;
+	p->tail = NULL;
+	p->size = NULL;
+	add(p, 1);
+	add(p, 2);
+	add(p, 3);
+	add(p, 4);
+	add(p, 5);
+	add(p, 6);
+	del_element(p, 6);
+	is_in_list(p, 5);
+	is_in_list(p, 6);
+	is_empty(p);
+	display(p);
+	clear(p);
+	is_empty(p);
+	free(p);
+	return 0;
+}
+```
