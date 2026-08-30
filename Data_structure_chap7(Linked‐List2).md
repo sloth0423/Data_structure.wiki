@@ -72,16 +72,6 @@ ListNode *search(ListNode *head, element data) {
 	} while (p != head->link);
 	return NULL;
 }
-int get_length(ListNode *head) {
-	if (head == NULL) return 0;
-	int rslt = 0;
-	ListNode *p = head->link;
-	do {
-		p = p->link;
-		rslt++;
-	} while (p != head->link);
-	return rslt;
-}
 void print_list(ListNode *head) {
 	if (head == NULL) return;
 	ListNode *p = head->link;
