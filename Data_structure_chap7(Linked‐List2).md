@@ -203,3 +203,78 @@ int main() {
 먼저 이중 연결 리스트의 장점으로는 단순 연결 리스트나 원형 연결 리스트는 어떤 노드의 주소를 알고 있을 때 그 노드의 뒤에 있는 노드들에 접근 하는 것은 쉽지만, 앞에 있는 노드들에 접근하려면 다시 head부터 포인터 변수를 통해 순회하여 접근하여야 합니다. 하지만 이중 연결 리스트는 노드에 앞 노드의 주소를 저장하는 링크필드가 있기 때문에 이를 이용하여 앞에 있는 노드들에도 쉽게 접근할 수 있습니다.   
 이중 연결 리스트의 단점으로는 단순 연결 리스트나 원형 연결 리스트의 노드들보다 링크필드가 하나 더 필요하므로 메모리를 더 많이 사용하게 됩니다. 또한, 구현이 조금 더 복잡하다는 단점도 있습니다.   
 6.   
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int element;
+typedef struct DListNodeTag {
+	struct DListNodeTag *flink;
+	element data;
+	struct DListNodeTag *blink;
+}DListNode;
+
+void init(DListNode *head) {
+	head->blink = head;
+	head->flink = head;
+}
+void ins(DListNode *before, element data) {
+	DListNode *p = (DListNode *)malloc(sizeof(DListNode));
+	if (p == NULL) {
+		fprintf(stderr, "Allocation error!");
+		exit(1);
+	}
+	p->data = data;
+	p->flink = before;
+	p->blink = before->blink;
+	before->blink = p;
+	p->blink->flink = p;
+}
+void del(DListNode *head, DListNode *removed) {
+	if (head == removed) return;
+	removed->flink->blink = removed->blink;
+	removed->blink->flink = removed->flink;
+	free(removed);
+}
+void print_list(DListNode *head) {
+	DListNode *p = head->blink;
+	while (p != head) {
+		printf("<-| |%d| |-> ", p->data);
+		p = p->blink;
+	}
+	printf("\n");
+}
+void print_list_reverse(DListNode *head) {
+	DListNode *p = head->blink;
+	printf("데이터를 역순으로 출력: ");
+	while (p != head) {
+		printf("%d ",p->data);
+		p = p->blink;
+	}
+}
+
+int main() {
+	int num = 0;
+	DListNode *head = (DListNode *)malloc(sizeof(DListNode));
+	if (head == NULL) {
+		fprintf(stderr, "Allocation error!");
+		exit(1);
+	}
+	init(head);
+	printf("데이터의 개수를 입력하시오 : ");
+	scanf_s("%d", &num);
+	for (int i = 1; i <= num; i++) {
+		int input = 0;
+		printf("노드 #%d의 데이터를 입력하시오: ", i);
+		scanf_s("%d", &input);
+		ins(head, input);
+	}
+	print_list_reverse(head);
+	for (int i = 0; i < num; i++) {
+		del(head, head->blink);
+	}
+	free(head);
+	return 0;
+}
+```
