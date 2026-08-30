@@ -280,3 +280,77 @@ int main() {
 	return 0;
 }
 ```
+7.   
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int element;
+typedef struct DListNodeTag {
+	struct DListNodeTag *flink;
+	element data;
+	struct DListNodeTag *blink;
+}DListNode;
+
+void init(DListNode *head) {
+	head->blink = head;
+	head->flink = head;
+}
+void ins(DListNode *before, element data) {
+	DListNode *p = (DListNode *)malloc(sizeof(DListNode));
+	if (p == NULL) {
+		fprintf(stderr, "Allocation error!");
+		exit(1);
+	}
+	p->data = data;
+	p->flink = before;
+	p->blink = before->blink;
+	before->blink = p;
+	p->blink->flink = p;
+}
+void del(DListNode *head, DListNode *removed) {
+	if (head == removed) return;
+	removed->flink->blink = removed->blink;
+	removed->blink->flink = removed->flink;
+	free(removed);
+}
+DListNode *search(DListNode *head, element data) {
+	if (head == NULL || head->blink == NULL) return NULL;
+	DListNode *p = head->blink;
+	while (p != head) {
+		if (p->data == data) return p;
+		p = p->blink;
+	}
+	return NULL;
+}
+void print_list(DListNode *head) {
+	DListNode *p = head->blink;
+	while (p != head) {
+		printf("<-| |%d| |-> ", p->data);
+		p = p->blink;
+	}
+	printf("\n");
+}
+
+int main() {
+	int num = 0;
+	DListNode *head = (DListNode *)malloc(sizeof(DListNode));
+	if (head == NULL) {
+		fprintf(stderr, "Allocation error!");
+		exit(1);
+	}
+	init(head);
+	for (int i = 0; i < 5; i++) {
+		ins(head, i);
+		print_list(head);
+	}
+	printf("%d\n", search(head, 3)->data);
+	for (int i = 0; i < 5; i++) {
+		del(head, head->blink);
+		print_list(head);
+	}
+	free(head);
+	return 0;
+}
+```
