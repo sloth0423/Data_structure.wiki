@@ -233,6 +233,18 @@ void ins(DListNode *before, element data) {
 	before->blink = p;
 	p->blink->flink = p;
 }
+void ins_reverse(DListNode *after, element data) {
+	DListNode *p = (DListNode *)malloc(sizeof(DListNode));
+	if (p == NULL) {
+		fprintf(stderr, "Allocation Error!");
+		exit(1);
+	}
+	p->data = data;
+	p->blink = after;
+	p->flink = after->flink;
+	after->flink = p;
+	p->flink->blink = p;
+}
 void del(DListNode *head, DListNode *removed) {
 	if (head == removed) return;
 	removed->flink->blink = removed->blink;
@@ -248,11 +260,11 @@ void print_list(DListNode *head) {
 	printf("\n");
 }
 void print_list_reverse(DListNode *head) {
-	DListNode *p = head->blink;
+	DListNode *p = head->flink;
 	printf("데이터를 역순으로 출력: ");
 	while (p != head) {
 		printf("%d ",p->data);
-		p = p->blink;
+		p = p->flink;
 	}
 }
 
@@ -270,7 +282,7 @@ int main() {
 		int input = 0;
 		printf("노드 #%d의 데이터를 입력하시오: ", i);
 		scanf_s("%d", &input);
-		ins(head, input);
+		ins_reverse(head, input);
 	}
 	print_list_reverse(head);
 	for (int i = 0; i < num; i++) {
