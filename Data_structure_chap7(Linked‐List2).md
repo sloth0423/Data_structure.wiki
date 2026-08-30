@@ -14,5 +14,107 @@
 보기 2번에서 상술한 바와 같이 스택에 추가한지 오래된 자료일수록 top과 멀기 때문에 (ㄱ)에서 스택에 추가된 순서는 d,c,b가 맞습니다. 따라서 보기 4번은 맞습니다.   
 답:(3)   
 2.   
-문제의 자료구조들((1)배열로 구현된 리스트, (2) 단순 연결 리스트, (3) 원형 연결 리스트, (4) 이중 연결 리스트) 중 삽입과 삭제 작업이 자주 발생할 때 실행 시간이 가장 많이 소요되는 자료구조는 배열로 구현된 리스트로, 배열은 배열의 처음과 중간에 요소를 삽입할 경우 뒷 요소들을 뒤로 한 칸씩 미는 작업, 처음과 중간 요소를 삭제할 경우 뒷 요소들을 앞으로 한 칸씩 당기는 작업이 추가로 필요하기 때문에 가장 실행 시간이 많이 소요되게 됩니다.   
+문제의 자료구조들((1)배열로 구현된 리스트, (2) 단순 연결 리스트, (3) 원형 연결 리스트, (4) 이중 연결 리스트) 중 삽입과 삭제 작업이 자주 발생할 때 실행 시간이 가장 많이 소요되는 자료구조는 배열로 구현된 리스트로, 배열은 배열의 처음과 중간에 요소를 삽입할 경우 삽입할 공간의 뒷 요소들을 뒤로 한 칸씩 미는 작업, 처음과 중간 요소를 삭제할 경우 뒷 요소들을 앞으로 한 칸씩 당기는 작업이 추가로 필요하기 때문에 가장 실행 시간이 많이 소요되게 됩니다.   
 답:(1)   
+3.   
+예시 코드:   
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int element;
+typedef struct ListNodeTag {
+	element data;
+	struct ListNodeTag *link;
+}ListNode;
+
+void insert_first(ListNode **head, element data) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) {
+		fprintf(stderr, "allocation error!");
+		exit(1);
+	}
+	p->data = data;
+	if (*head == NULL) {
+		*head = p;
+		p->link = *head;
+	}
+	else {
+		p->link = (*head)->link;
+		(*head)->link = p;
+	}
+}
+void insert_last(ListNode **head, element data) {
+	ListNode *p = (ListNode *)malloc(sizeof(ListNode));
+	if (p == NULL) {
+		fprintf(stderr, "allocation error!");
+		exit(1);
+	}
+	p->data = data;
+	if (*head == NULL) {
+		*head = p;
+		p->link = *head;
+	}
+	else {
+		p->link = (*head)->link;
+		(*head)->link = p;
+		(*head) = p;
+	}
+}
+ListNode *search(ListNode *head, element data) {
+	if (head == NULL) return NULL;
+	ListNode *p = head->link;
+	do {
+		if (p->data = data) {
+			return p;
+		}
+		p = p->link;
+	} while (p != head->link);
+	return NULL;
+}
+int get_length(ListNode *head) {
+	if (head == NULL) return 0;
+	int rslt = 0;
+	ListNode *p = head->link;
+	do {
+		p = p->link;
+		rslt++;
+	} while (p != head->link);
+	return rslt;
+}
+void print_list(ListNode *head) {
+	if (head == NULL) return;
+	ListNode *p = head->link;
+	do {
+		printf("%d->", p->data);
+		p = p->link;
+	} while (p != head->link);
+	printf("\n");
+}
+void free_list(ListNode **head) {
+	if (head == NULL || *head == NULL) return;
+	ListNode *p = (*head)->link;
+	ListNode *q = NULL;
+	while (p != *head) {
+		q = p;
+		p = p->link;
+		free(q);
+	}
+	free(*head);
+	*head = NULL;
+}
+
+int main() {
+	ListNode *head = NULL;
+
+	insert_first(&head, 3);
+	insert_first(&head, 4);
+	insert_last(&head, 2);
+	insert_last(&head, 1);
+	printf("%d\n", search(head, 3)->data);
+	print_list(head);
+	free_list(&head);
+
+	return 0;
+}
+```
